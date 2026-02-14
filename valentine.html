@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Segoe UI';
+overflow:hidden;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#a1c4fd);
+background-size:300% 300%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+#container{
+background:white;
+padding:2rem;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+text-align:center;
+max-width:90%;
+}
+
+img{
+height:200px;
+margin-bottom:15px;
+animation:float 3s ease-in-out infinite;
+border-radius:15px;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+h1{color:#d02020}
+
+.buttons{
+display:flex;
+gap:15px;
+justify-content:center;
+}
+
+button{
+padding:12px 25px;
+font-size:1.1rem;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+#yesBtn{background:#4CAF50;color:white;}
+#noBtn{background:#ff4d6d;color:white;position:relative;}
+
+#success{
+display:none;
+color:#d02020;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+
+<div id="main">
+
+<img id="pic" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+<h1 id="text">Will you be my Valentine? 🌹</h1>
+
+<div class="buttons">
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😢</button>
+</div>
+
+</div>
+
+<div id="success">
+
+<img src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif">
+
+<h2 id="line"></h2>
+<h3 id="sub"></h3>
+
+</div>
+
+</div>
+
+<audio id="song" src="humdum.mp3"></audio>
+
+<script>
+const yes=document.getElementById("yesBtn");
+const no=document.getElementById("noBtn");
+const text=document.getElementById("text");
+const pic=document.getElementById("pic");
+const main=document.getElementById("main");
+const success=document.getElementById("success");
+const song=document.getElementById("song");
+
+let count=0;
+
+const phrases=[
+"Will you be my Valentine? 🌹",
+"Are you sure? 🥺",
+"Think again 😭",
+"Don't break my heart 💔",
+"Last chance 😤"
+];
+
+const imgs=[
+"https://cdn-icons-png.flaticon.com/512/616/616408.png",
+"https://cdn-icons-png.flaticon.com/512/742/742751.png",
+"https://cdn-icons-png.flaticon.com/512/6637/6637186.png",
+"https://cdn-icons-png.flaticon.com/512/742/742752.png",
+"https://cdn-icons-png.flaticon.com/512/833/833472.png"
+];
+
+no.addEventListener("mouseenter",()=>{
+no.style.transform=`translate(${Math.random()*140-70}px,${Math.random()*80-40}px)`;
+});
+
+no.addEventListener("click",()=>{
+count++;
+
+let size=parseFloat(getComputedStyle(yes).fontSize);
+yes.style.fontSize=size*1.25+"px";
+
+if(count<phrases.length){
+text.textContent=phrases[count];
+pic.src=imgs[count];
+}
+});
+
+yes.addEventListener("click",()=>{
+main.style.display="none";
+success.style.display="block";
+
+fadeMusic();
+rain();
+typeText();
+});
+
+function fadeMusic(){
+song.volume=0;
+song.play();
+let v=0;
+let f=setInterval(()=>{
+v+=0.05;
+song.volume=v;
+if(v>=1) clearInterval(f);
+},200);
+}
+
+function rain(){
+for(let i=0;i<35;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+}
+
+function typeText(){
+let l="I’m yours always 💍";
+let s="the sweetest person there is, I love you 🎀";
+
+let i=0,j=0;
+let line=document.getElementById("line");
+let sub=document.getElementById("sub");
+
+let t=setInterval(()=>{
+line.textContent+=l[i++];
+if(i>=l.length){
+clearInterval(t);
+
+let t2=setInterval(()=>{
+sub.textContent+=s[j++];
+if(j>=s.length) clearInterval(t2);
+},50);
+
+}
+},60);
+}
+</script>
+
+</body>
+</html>
